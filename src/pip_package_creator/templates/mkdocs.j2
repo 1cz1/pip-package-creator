@@ -1,0 +1,15 @@
+site_name: {{ package_name }}
+site_description: {{ description }}
+repo_url: {% if repository_url %}{{ repository_url }}{% else %}https://github.com/{% endif %}
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: teal
+
+nav:
+  - Home: index.md
+
+markdown_extensions:
+  - admonition
+  - codehilite

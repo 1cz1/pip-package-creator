@@ -1,0 +1,17 @@
+"""Core public API of {{ package_name }}."""
+
+from __future__ import annotations
+
+__all__ = ["greet"]
+
+
+def greet(name: str) -> str:
+    """Return a friendly greeting for *name*.
+
+    Args:
+        name: The person to greet.
+
+    Returns:
+        A greeting string addressed to *name*.
+    """
+    return f"Hello, {name}!"

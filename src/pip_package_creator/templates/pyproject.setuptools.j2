@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "{{ package_name }}"
+description = "{{ description }}"
+readme = "README.md"
+requires-python = "{{ python_requires }}"
+license = { text = "{{ license_name }}" }
+authors = [{ name = "{{ author_name }}", email = "{{ author_email }}" }]
+keywords = [
+{% for kw in keywords %}    "{{ kw }}",
+{% endfor %}]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "{{ license_classifier }}",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+{% for c in python_version_classifiers %}    "{{ c }}",
+{% endfor %}    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dynamic = ["version"]
+dependencies = [
+{% for d in dependencies %}    "{{ d }}",
+{% endfor %}]
+{% if urls %}
+[project.urls]
+{% for key, url in urls.items() %}{{ key }} = "{{ url }}"
+{% endfor %}{% endif %}
+[project.optional-dependencies]
+dev = [
+{% for d in dev_dependencies %}    "{{ d }}",
+{% endfor %}]
+{% if include_cli_entry_point %}
+[project.scripts]
+{{ module_name }} = "{{ module_name }}.cli:main"
+{% endif %}
+[tool.setuptools.dynamic]
+version = { attr = "{{ module_name }}._version.__version__" }
+
+[tool.setuptools.packages.find]
+where = [{% if use_src_layout %}"src"{% else %}"."{% endif %}]
+include = ["{{ module_name }}*"]
+{% if include_ruff %}
+[tool.ruff]
+line-length = 100
+target-version = "py{{ python_min_compact }}"
+exclude = ["docs", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "W"]
+ignore = ["E501"]
+{% endif %}
+{% if include_mypy %}
+[tool.mypy]
+python_version = "{{ python_min_mypy }}"
+mypy_path = {% if use_src_layout %}"src"{% else %}"."{% endif %}
+files = ["{{ package_dir }}", "tests"]
+{% endif %}
+{% if include_pytest %}
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --cov={{ module_name }} --cov-report=term-missing --cov-report=xml"
+{% endif %}

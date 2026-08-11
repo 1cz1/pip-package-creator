@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pip-package-creator"
+description = "Interactive TUI wizard that scaffolds a complete, production-ready PyPI package for you."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "1cz1", email = "1cz1@users.noreply.github.com" },
+]
+keywords = [
+    "pypi",
+    "scaffold",
+    "scaffolder",
+    "cli",
+    "package",
+    "template",
+    "wizard",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Code Generators",
+]
+dynamic = ["version"]
+dependencies = [
+    "InquirerPy>=0.3.4",
+    "Jinja2>=3.1",
+    "packaging>=23.0",
+    "rich>=13.0",
+    "typer>=0.9",
+]
+
+[project.urls]
+Homepage = "https://github.com/1cz1/pip-package-creator"
+Repository = "https://github.com/1cz1/pip-package-creator"
+Documentation = "https://github.com/1cz1/pip-package-creator"
+"Bug Tracker" = "https://github.com/1cz1/pip-package-creator/issues"
+
+[project.scripts]
+pypkg = "pip_package_creator.cli:app"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4",
+    "mypy>=1.8",
+    "pre-commit>=3.5",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = { attr = "pip_package_creator.__version__" }
+
+[tool.setuptools.package-data]
+pip_package_creator = ["templates/**/*", "licenses/**/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+extend-exclude = ["src/pip_package_creator/templates"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["src/pip_package_creator"]
+plugins = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

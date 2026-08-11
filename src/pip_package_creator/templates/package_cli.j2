@@ -1,0 +1,37 @@
+"""Command line interface for {{ package_name }}."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+
+from ._version import __version__
+from .core import greet
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="{{ module_name }}",
+        description="{{ description }}",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
+    )
+    parser.add_argument(
+        "--name",
+        default="World",
+        help="Who to greet (default: World)",
+    )
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    print(greet(args.name))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

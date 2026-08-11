@@ -1,0 +1,13 @@
+"""Tests for the public API of {{ package_name }}."""
+
+from __future__ import annotations
+
+import {{ module_name }} as pkg
+
+
+def test_version_is_a_string() -> None:
+    assert isinstance(pkg.__version__, str)
+
+
+def test_greet() -> None:
+    assert pkg.greet("World") == "Hello, World!"

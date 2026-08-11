@@ -1,0 +1,73 @@
+# {{ package_name }}
+
+> {{ description }}
+
+A Python package scaffolded with [pip-package-creator](https://github.com/1cz1/pip-package-creator).
+
+## Install
+
+```bash
+pip install {{ package_name }}
+```
+
+> New to packaging? The official guides at
+> [packaging.python.org](https://packaging.python.org/) and
+> [docs.pypi.org](https://docs.pypi.org/) explain every step in detail.
+
+## Usage
+
+```python
+import {{ module_name }}
+
+{{ module_name }}.greet("World")
+```
+
+### Command line
+
+The project ships a small console script:
+
+```bash
+{{ module_name }} --name World
+```
+
+## Development
+
+Clone the repository, then install it in editable mode with the dev extras:
+
+```bash
+git clone <your-repo-url>.git
+cd {{ package_name }}
+python -m venv .venv
+.venv\Scripts\activate        # Windows
+source .venv/bin/activate     # Linux / macOS
+pip install -e ".[dev]"
+```
+
+Run the checks the same way CI does:
+
+```bash
+ruff check .                 # lint
+ruff format --check .        # formatting
+mypy {{ module_name }}       # type checking
+pytest                       # tests + coverage
+```
+
+A `pre-commit` configuration is included; enable it with:
+
+```bash
+pre-commit install
+```
+
+## Releasing
+
+1. Bump the version in `src/{{ module_name }}/_version.py`.
+2. Update `CHANGELOG.md`.
+3. Create and push a tag: `git tag v{{ version }} && git push origin v{{ version }}`.
+
+The GitHub Actions workflow builds the distribution and publishes it to PyPI
+automatically. Set up [trusted publishing](https://docs.pypi.org/trusted-publishers/)
+for the repository so no API tokens are needed.
+
+## License
+
+{{ license_name }}.
