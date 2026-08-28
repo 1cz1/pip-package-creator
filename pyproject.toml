@@ -7,9 +7,12 @@ name = "pip-package-creator"
 description = "Interactive TUI wizard that scaffolds a complete, production-ready PyPI package for you."
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "MIT" }
+license = "MIT"
 authors = [
-    { name = "1cz1", email = "1cz1@users.noreply.github.com" },
+    { name = "Hikaro", email = "1cz1@users.noreply.github.com" },
+]
+maintainers = [
+    { name = "Hikaro", email = "1cz1@users.noreply.github.com" },
 ]
 keywords = [
     "pypi",
@@ -19,12 +22,16 @@ keywords = [
     "package",
     "template",
     "wizard",
+    "developer-tools",
+    "devtools",
+    "python-packaging",
+    "hikaro",
+    "cybersecurity",
 ]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.9",

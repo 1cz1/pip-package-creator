@@ -197,3 +197,12 @@ pytest
 ## License
 
 [MIT](LICENSE)
+
+---
+
+## Author
+
+Built by **Hikaro** — cybersecurity enthusiast and developer.
+
+- 🐙 GitHub: [@1cz1](https://github.com/1cz1)
+- 📸 Instagram: [@Hikaro.yy](https://instagram.com/Hikaro.yy)
